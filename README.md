@@ -1,6 +1,6 @@
 # The Mango and Bigtoe Page
 
-A small website about my son's green-cheeked conures, Mango and Bigtoe — the funny little parrot pets.
+
 
 Built for CS50A Web Development 1 at Santa Rosa Junior College (Assignment 8).
 
