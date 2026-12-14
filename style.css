@@ -327,3 +327,85 @@ video {
   color: #9e3b32;
   text-align: center;
 }
+
+/* ===== smaller screens =====
+   These rules only kick in when the screen is narrow,
+   like a tablet or a phone. Big screens keep the
+   layout above exactly as it is. */
+
+/* tablet size and under: the two oval photos are too wide
+   to sit side by side, so they stack one on top of the
+   other, and each one shrinks to fit the screen while
+   keeping its tall oval shape */
+@media (max-width: 900px) {
+
+  /* the photo row becomes a column instead of a row */
+  .photo-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* no space needed on the right of the first photo
+     anymore, the space goes under it instead */
+  .photo-main {
+    margin-right: 0;
+    margin-bottom: 24px;
+  }
+
+  /* the oval photos shrink with the screen but never
+     grow past their normal size */
+  .photo-main img, .photo-portrait img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 380 / 470;
+  }
+}
+
+/* phone size: everything gets a little smaller and
+   tighter so it fits comfortably in one hand */
+@media (max-width: 600px) {
+
+  /* the words get a touch smaller */
+  body {
+    font-size: 16px;
+  }
+
+  /* the big framed box uses more of the screen and
+     its padding and frame get slimmer */
+  .page {
+    width: 96%;
+    margin: 12px auto;
+    padding: 18px 14px;
+    border-width: 8px;
+  }
+
+  /* the fancy title shrinks so it fits on one line */
+  h1 {
+    font-size: 40px;
+  }
+
+  /* the divider stars sit closer together */
+  .divider {
+    letter-spacing: 6px;
+  }
+
+  /* the navigation buttons wrap two to a row instead
+     of squeezing all four into one */
+  .topnav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* each button takes up about half the row */
+  .topnav a {
+    flex: 1 1 40%;
+    font-size: 17px;
+    padding: 6px 8px;
+  }
+
+  /* the big Fin at the end of the about page shrinks too */
+  .fin {
+    font-size: 64px;
+  }
+}
